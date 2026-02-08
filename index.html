@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Golden Treat For You</title>
+    <style>
+        body {
+            background-color: #fcf6e9; /* Creamy background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #b8860b; /* Dark Gold */
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        p.subtitle {
+            color: #5d4037;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* The Box Container */
+        .box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            background: linear-gradient(135deg, #4e342e, #3e2723);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-width: 400px;
+            width: 100%;
+            border: 4px solid #d4af37; /* Gold rim */
+        }
+
+        /* The Paper Cup (Container for the chocolate) */
+        .cup {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #3e2723;
+            border-radius: 50%;
+            /* This creates the pleated paper cup look */
+            border: 3px dashed #5d4037; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        /* The Hidden Message */
+        .message {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #ffeb3b; /* Bright text so it shows on dark cup */
+            font-weight: bold;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            padding: 5px;
+            line-height: 1.2;
+        }
+
+        /* The Gold Ferrero Wrapper */
+        .rocher {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            z-index: 2;
+            /* Crinkled Gold Foil Effect */
+            background: radial-gradient(circle at 30% 30%, #ffd700, #daa520, #b8860b);
+            box-shadow: inset -2px -2px 6px rgba(0,0,0,0.2), 2px 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The Sticker on top */
+        .rocher::after {
+            content: 'F'; /* Simple logo hint */
+            font-family: serif;
+            font-weight: bold;
+            color: #d81b60;
+            background: #fff;
+            width: 40%;
+            height: 25%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: 1px solid #c5a059;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Hover Effect */
+        .cup:hover .rocher {
+            transform: scale(1.05);
+        }
+
+        /* Eaten State */
+        .cup.eaten .rocher {
+            transform: scale(0.1);
+            opacity: 0;
+        }
+
+        .cup.eaten .message {
+            opacity: 1;
+        }
+
+        /* Final Surprise Area */
+        #final-surprise {
+            margin-top: 30px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #d4af37;
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 80%;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Confetti */
+        .gold-rain {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            z-index: 100;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💘For My Golden Chatpata Girl 💘✨</h1>
+    <p class="subtitle">💘Unwrap the chocolates to see why I love you💘</p>
+
+    <div class="box" id="chocolateBox"></div>
+
+    <div id="final-surprise">
+        <h2 style="color: #b8860b;">💘You are myyy sonii kudiii 💘</h2>
+        <p>💓Sweeter than Ferrero, more precious than gold eheheh💓 </p>
+        <p style="font-size: 3rem; margin: 10px 0;">💝👑✨</p>
+    </div>
+
+    <script>
+        // --- YOUR CUSTOM MESSAGES ---
+        const sweetMessages = [
+            "Laxmi, Devi",
+            "Kohinoor, Begam, Princess",
+            "Innocent, Cutiepiee",
+            "Solid Item, Chikni Heroine, Chammak Challo",
+            "Nakchadhi Tedhi Par Meri",
+            "Babbu, Dudduu, Betuu, ",
+            "Big Milky White Boobies & Pink Nipples",
+            "Thicc Thicc Ass, Thighs",
+            "Soft Tight Puhh"
+        ];
+
+        const box = document.getElementById('chocolateBox');
+        const finalDiv = document.getElementById('final-surprise');
+        let eatenCount = 0;
+
+        sweetMessages.forEach((msg) => {
+            const cup = document.createElement('div');
+            cup.className = 'cup';
+            
+            // The message inside the cup
+            const msgEl = document.createElement('div');
+            msgEl.className = 'message';
+            msgEl.innerText = msg;
+            
+            // The Gold Chocolate (Rocher)
+            const rocher = document.createElement('div');
+            rocher.className = 'rocher';
+
+            // Click Event
+            cup.onclick = function() {
+                if (!cup.classList.contains('eaten')) {
+                    cup.classList.add('eaten');
+                    eatenCount++;
+                    createGoldSparkle(cup.getBoundingClientRect());
+                    
+                    if (eatenCount === sweetMessages.length) {
+                        setTimeout(revealSurprise, 600);
+                    }
+                }
+            };
+
+            cup.appendChild(msgEl);
+            cup.appendChild(rocher);
+            box.appendChild(cup);
+        });
+
+        function revealSurprise() {
+            finalDiv.style.display = 'block';
+            startGoldRain();
+        }
+
+        // Little sparkles when you click one
+        function createGoldSparkle(rect) {
+            for(let i=0; i<8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = (rect.left + 40) + 'px';
+                sparkle.style.top = (rect.top + 40) + 'px';
+                sparkle.style.width = '6px';
+                sparkle.style.height = '6px';
+                sparkle.style.backgroundColor = '#ffd700';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.transition = 'all 0.5s ease';
+                document.body.appendChild(sparkle);
+
+                // Explode outward
+                setTimeout(() => {
+                    const x = (Math.random() - 0.5) * 100;
+                    const y = (Math.random() - 0.5) * 100;
+                    sparkle.style.transform = `translate(${x}px, ${y}px) scale(0)`;
+                }, 10);
+
+                setTimeout(() => sparkle.remove(), 500);
+            }
+        }
+
+        // Big rain at the end
+        function startGoldRain() {
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'gold-rain';
+                el.style.left = Math.random() * window.innerWidth + 'px';
+                el.style.backgroundColor = Math.random() > 0.5 ? '#ffd700' : '#daa520'; // Two shades of gold
+                el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
